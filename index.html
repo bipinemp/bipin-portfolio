@@ -1,201 +1,1019 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bipin Bhandari, full-stack web developer in Kathmandu</title>
-<meta name="claude:search" content="Dark, lime-green portfolio of Bipin Bhandari, a full-stack web developer in Kathmandu. The hero is a WebGL grid that lights up under the mouse, over a faint grid-line background. Also called a developer portfolio or personal site.">
-<meta name="description" content="Bipin Bhandari is a software engineer in Kathmandu who builds full-stack apps with Python, Django, FastAPI, React, Next.js, and Vue.">
-<meta name="theme-color" content="#070908">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B6FF3C'/%3E%3Ctext x='32' y='47' font-family='Arial,Helvetica,sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%2304120A'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#070908;--surface:rgba(13,17,15,.92);--surface-hi:rgba(238,243,239,.035);--ink:#EEF3EF;--mute:#9AA69E;--line:rgba(238,243,239,.14);--line-hi:rgba(238,243,239,.28);--grid:rgba(238,243,239,.05);--acc:#B6FF3C;--acc-ink:#04120A;
---sh:0 1px 2px rgba(0,0,0,.6),0 12px 32px -16px rgba(0,0,0,.85),inset 0 1px 0 rgba(238,243,239,.05);--sans:"Space Grotesk",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
-color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);-webkit-text-size-adjust:100%}
-@media (pointer:fine){html{overscroll-behavior:none}}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{position:relative;margin:0;background:var(--bg);color:var(--ink);font:400 17px/27px var(--sans);-webkit-font-smoothing:antialiased;touch-action:manipulation;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-body::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(to bottom,#000,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(to bottom,#000,#000 calc(100% - 160px),transparent)}
-.bg-laser{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
-main,footer{position:relative;z-index:1}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px;z-index:20}
-.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(7,9,8,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px 16px}
-.brand{font:500 15px/1 var(--sans);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;align-items:center}
-nav a.l{font:500 13px/18px var(--mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--mute);min-height:44px;display:inline-flex;align-items:center;padding:0 10px;transition:color .15s}
-nav a.l:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border-radius:999px;font:500 14px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;background:var(--acc);color:var(--acc-ink);white-space:nowrap;transition:filter .15s}
-.btn:hover{filter:brightness(1.06)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);transition:border-color .15s,background-color .15s}
-.btn.ghost:hover{border-color:var(--ink);background:var(--surface-hi)}
-.btn-roll{display:inline-flex;overflow:hidden;line-height:1.15}
-.btn-ch{position:relative;display:inline-block;overflow:hidden}
-.btn-ch>span{display:block}
-.btn-ch>span:last-child{position:absolute;left:0;top:115%}
-.roll-trg.run .btn-ch>span{animation:roll .44s cubic-bezier(.76,0,.24,1) calc(var(--i) * var(--step,38ms)) forwards}
-@keyframes roll{to{transform:translateY(-115%)}}
-section{padding:clamp(48px,6vw,76px) 0 0;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
-h1,h2,h3{font-family:var(--sans);font-weight:600;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,4.5vw,48px);line-height:1.06;letter-spacing:-.02em}
-h3{font-size:clamp(22px,3vw,34px);line-height:1.12;letter-spacing:-.015em}
-.label{font:500 13px/18px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-variant-numeric:tabular-nums}
-.hero{position:relative;overflow:hidden;display:flex;align-items:center;text-align:center;border-bottom:1px solid var(--line);padding:clamp(56px,8vw,96px) 0 clamp(52px,7.5vw,88px)}
-.hero .wrap{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center}
-.hero-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(13,17,15,.78);backdrop-filter:blur(8px);font:500 12px/16px var(--mono);letter-spacing:.04em;text-transform:uppercase}
-.hero-pill i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);flex-shrink:0}
-.hero h1{margin-top:22px;font-size:clamp(40px,7.5vw,92px);line-height:.98;letter-spacing:-.035em;color:var(--acc)}
-.sub{max-width:34em;font-size:clamp(17px,2vw,20px);line-height:1.55;color:rgba(238,243,239,.82);margin:18px auto 0}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
-.hero .actions{justify-content:center}
-.avail{display:inline-flex;gap:8px;align-items:center}
-.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,32px);padding-bottom:16px;border-bottom:1px solid var(--line)}
-.case{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,3.5vw,40px);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);box-shadow:var(--sh);margin-bottom:24px;transition:border-color .15s;content-visibility:auto;contain-intrinsic-size:auto 420px}
-.case::before,.edu::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:radial-gradient(360px circle at var(--mx,-999px) var(--my,-999px),var(--acc),color-mix(in srgb,var(--acc) 48%,transparent) 45%,transparent 80%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:var(--edge,0);transition:opacity .18s}
-.case:last-child{margin-bottom:0}
-.case:hover,.edu:hover{border-color:var(--line-hi)}
-.case:nth-of-type(even) .copy{order:2}
-.case p{margin:12px 0 0}
-.pts{margin:14px 0 0;padding-left:20px;font-size:16px;line-height:25px}.pts li{margin-bottom:6px}.pts li:last-child{margin-bottom:0}
-.lazy{min-height:210px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 12px}
-.meta li,.tags li{font:500 13px/18px var(--mono);letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mute);background:var(--surface-hi)}
-.more{font-weight:500;color:var(--acc);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center;transition:color .15s}
-.more:hover{color:var(--ink)}
-.win{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden;user-select:none}
-.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-hi)}
-.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.bar svg{margin-left:auto;color:var(--mute)}.bar b{margin-left:8px;font:500 12px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
-.bar-btn{margin-left:auto;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mute);padding:4px 10px;font:500 11px/14px var(--mono);cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
-.bar-btn:hover{color:var(--ink);border-color:var(--acc);background:var(--surface-hi)}
-.pane{padding:14px;display:grid;gap:8px}
-.pane.anim{animation:paneIn .28s cubic-bezier(.16,1,.3,1)}
-.row{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:500 13px/18px var(--mono);cursor:pointer;transition:border-color .18s,background-color .18s,transform .18s}
-.row:hover{border-color:var(--line-hi);background:rgba(238,243,239,.05);transform:translateX(3px)}
-.row span:last-child{color:var(--mute);display:inline-flex;align-items:center;gap:6px}
-.row.ok{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
-.row.ok span:last-child{color:var(--acc)}.row.ok span:last-child::before{content:"✓"}
-.row.wait span:last-child::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pulseDot 1.4s ease-in-out infinite}
-.tabs{display:flex;gap:4px;padding:8px 12px 0;border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{font:500 12px/16px var(--mono);padding:7px 10px;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;background:transparent;color:var(--mute);white-space:nowrap;cursor:pointer;transition:color .15s,background-color .15s}
-.tab:hover{color:var(--ink)}.tab.on{background:var(--surface);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
-.grid button{border:0;padding:0;aspect-ratio:1.25;border-radius:3px;background:var(--acc);opacity:var(--o);cursor:pointer;transition:opacity .38s cubic-bezier(.16,1,.3,1) calc(var(--i) * 8ms),transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
-.grid button:hover,.grid button.on{transform:scale(.84);box-shadow:0 0 0 1.5px var(--ink)}
-@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.3}}
-.xp{display:grid;grid-template-columns:1fr 2fr;gap:clamp(16px,3.5vw,36px);padding:24px 0;border-bottom:1px solid var(--line)}
-.xp ul{margin:0;padding-left:20px}.xp li{margin-bottom:10px}.xp li:last-child{margin-bottom:0}
-.xp h3{font-size:clamp(22px,2.8vw,28px)}
-.xp-link{color:var(--ink);text-decoration-color:var(--line-hi);text-underline-offset:4px;transition:color .15s,text-decoration-color .15s}
-.xp-link:hover{color:var(--acc);text-decoration-color:var(--acc)}
-.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:32px}
-.stack h3{font:500 13px/18px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.tags li{color:var(--ink)}
-.edu{position:relative;transition:border-color .15s;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px 24px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,24px);box-shadow:var(--sh)}
-.edu h3{font-size:clamp(22px,2.8vw,28px)}
-.edu-sub{margin:6px 0 0;color:var(--mute)}
-.about{max-width:40em;font-size:clamp(18px,2.2vw,22px);line-height:1.5;margin:0}
-.mail{display:inline-block;font:500 clamp(20px,4.6vw,56px)/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:8px;text-decoration-thickness:2px;overflow-wrap:anywhere;margin:16px 0 24px;transition:color .15s}
-.mail:hover{color:var(--acc)}
-footer{margin-top:clamp(56px,7vw,88px);padding:24px 0 calc(env(safe-area-inset-bottom,0px) + 24px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;line-height:22px}
-.ptr{position:fixed;left:0;top:0;pointer-events:none;z-index:25;opacity:0;transition:opacity .2s;will-change:transform}
-.ptr i{display:block;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent);transition:transform .22s cubic-bezier(.16,1,.3,1),background-color .2s}
-.ptr.hot i{transform:scale(1.75);background:color-mix(in srgb,var(--acc) 8%,transparent)}
-.ptr.dn i{transform:scale(.82)}
-.ptr.inv i{border-color:#fff;background:rgba(255,255,255,.28)}
-@media (hover:none),(pointer:coarse){.ptr,.case::before,.edu::before{display:none}}
-@media (max-width:960px){.case,.xp{grid-template-columns:1fr;gap:20px}.case:nth-of-type(even) .copy{order:0}}
-@media (max-width:720px){.wrap{padding:0 16px}header.top .wrap{flex-wrap:wrap;padding-top:6px;padding-bottom:6px;gap:2px 12px}nav{width:100%}nav ul{justify-content:space-between;width:100%;gap:2px}nav a.l{padding:0 6px;font-size:12px}.btn{padding:0 16px;font-size:14px}body::after{background-size:48px 48px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.btn-ch>span:last-child{display:none}.row:hover,.grid button:hover,.grid button.on{transform:none}.ptr{display:none}}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div id="root"></div>
-<noscript><p style="padding:24px">This portfolio needs JavaScript. Email <a href="mailto:bhandaribipinn@gmail.com">bhandaribipinn@gmail.com</a>.</p></noscript>
-<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
-<script>
-/* Structure follows Feature-Sliced Design layers, top to bottom:
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Bipin Bhandari, full-stack web developer in Kathmandu</title>
+    <meta
+      name="claude:search"
+      content="Dark, lime-green portfolio of Bipin Bhandari, a full-stack web developer in Kathmandu. The hero is a WebGL grid that lights up under the mouse, over a faint grid-line background. Also called a developer portfolio or personal site."
+    />
+    <meta
+      name="description"
+      content="Bipin Bhandari is a software engineer in Kathmandu who builds full-stack apps with Python, Django, FastAPI, React and Next.js."
+    />
+    <meta name="theme-color" content="#070908" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B6FF3C'/%3E%3Ctext x='32' y='47' font-family='Arial,Helvetica,sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%2304120A'%3EB%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #070908;
+        --surface: rgba(13, 17, 15, 0.92);
+        --surface-hi: rgba(238, 243, 239, 0.035);
+        --ink: #eef3ef;
+        --mute: #9aa69e;
+        --line: rgba(238, 243, 239, 0.14);
+        --line-hi: rgba(238, 243, 239, 0.28);
+        --grid: rgba(238, 243, 239, 0.05);
+        --acc: #b6ff3c;
+        --acc-ink: #04120a;
+        --sh:
+          0 1px 2px rgba(0, 0, 0, 0.6), 0 12px 32px -16px rgba(0, 0, 0, 0.85),
+          inset 0 1px 0 rgba(238, 243, 239, 0.05);
+        --sans: "Space Grotesk", system-ui, sans-serif;
+        --mono: "Geist Mono", ui-monospace, monospace;
+        color-scheme: dark;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 76px);
+        -webkit-text-size-adjust: 100%;
+      }
+      @media (pointer: fine) {
+        html {
+          overscroll-behavior: none;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      body {
+        position: relative;
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 17px/27px var(--sans);
+        -webkit-font-smoothing: antialiased;
+        touch-action: manipulation;
+        overflow-x: clip;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        z-index: 10;
+      }
+      body::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, var(--grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+        background-size: 64px 64px;
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          #000,
+          #000 calc(100% - 160px),
+          transparent
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          #000,
+          #000 calc(100% - 160px),
+          transparent
+        );
+      }
+      .bg-laser {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+        z-index: 0;
+      }
+      main,
+      footer {
+        position: relative;
+        z-index: 1;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--acc);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -80px;
+        background: var(--ink);
+        color: var(--bg);
+        padding: 12px 16px;
+        border-radius: 8px;
+        z-index: 20;
+      }
+      .skip:focus {
+        top: calc(env(safe-area-inset-top, 0px) + 8px);
+      }
+      header.top {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 9;
+        background: rgba(7, 9, 8, 0.9);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      header.top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 64px;
+        gap: 12px 16px;
+      }
+      .brand {
+        font: 500 15px/1 var(--sans);
+        text-decoration: none;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+      nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+      }
+      nav a.l {
+        font: 500 13px/18px var(--mono);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--mute);
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 10px;
+        transition: color 0.15s;
+      }
+      nav a.l:hover {
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 0 16px;
+        border-radius: 999px;
+        font: 500 14px/1 var(--sans);
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        background: var(--acc);
+        color: var(--acc-ink);
+        white-space: nowrap;
+        transition: filter 0.15s;
+      }
+      .btn:hover {
+        filter: brightness(1.06);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--line);
+        transition:
+          border-color 0.15s,
+          background-color 0.15s;
+      }
+      .btn.ghost:hover {
+        border-color: var(--ink);
+        background: var(--surface-hi);
+      }
+      .btn-roll {
+        display: inline-flex;
+        overflow: hidden;
+        line-height: 1.15;
+      }
+      .btn-ch {
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+      }
+      .btn-ch > span {
+        display: block;
+      }
+      .btn-ch > span:last-child {
+        position: absolute;
+        left: 0;
+        top: 115%;
+      }
+      .roll-trg.run .btn-ch > span {
+        animation: roll 0.44s cubic-bezier(0.76, 0, 0.24, 1)
+          calc(var(--i) * var(--step, 38ms)) forwards;
+      }
+      @keyframes roll {
+        to {
+          transform: translateY(-115%);
+        }
+      }
+      section {
+        padding: clamp(48px, 6vw, 76px) 0 0;
+        scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 72px);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--sans);
+        font-weight: 600;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(28px, 4.5vw, 48px);
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: clamp(22px, 3vw, 34px);
+        line-height: 1.12;
+        letter-spacing: -0.015em;
+      }
+      .label {
+        font: 500 13px/18px var(--mono);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--mute);
+        font-variant-numeric: tabular-nums;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        border-bottom: 1px solid var(--line);
+        padding: clamp(56px, 8vw, 96px) 0 clamp(52px, 7.5vw, 88px);
+      }
+      .hero .wrap {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(13, 17, 15, 0.78);
+        backdrop-filter: blur(8px);
+        font: 500 12px/16px var(--mono);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .hero-pill i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--acc);
+        box-shadow: 0 0 10px var(--acc);
+        flex-shrink: 0;
+      }
+      .hero h1 {
+        margin-top: 22px;
+        font-size: clamp(40px, 7.5vw, 92px);
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        color: var(--acc);
+      }
+      .sub {
+        max-width: 34em;
+        font-size: clamp(17px, 2vw, 20px);
+        line-height: 1.55;
+        color: rgba(238, 243, 239, 0.82);
+        margin: 18px auto 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+        align-items: center;
+      }
+      .hero .actions {
+        justify-content: center;
+      }
+      .avail {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .avail::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--acc);
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+        margin-bottom: clamp(24px, 3.5vw, 32px);
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .case {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: clamp(20px, 3.5vw, 40px);
+        align-items: center;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: clamp(18px, 3vw, 28px);
+        box-shadow: var(--sh);
+        margin-bottom: 24px;
+        transition: border-color 0.15s;
+        content-visibility: auto;
+        contain-intrinsic-size: auto 420px;
+      }
+      .case::before,
+      .edu::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1.5px;
+        background: radial-gradient(
+          360px circle at var(--mx, -999px) var(--my, -999px),
+          var(--acc),
+          color-mix(in srgb, var(--acc) 48%, transparent) 45%,
+          transparent 80%
+        );
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: var(--edge, 0);
+        transition: opacity 0.18s;
+      }
+      .case:last-child {
+        margin-bottom: 0;
+      }
+      .case:hover,
+      .edu:hover {
+        border-color: var(--line-hi);
+      }
+      .case:nth-of-type(even) .copy {
+        order: 2;
+      }
+      .case p {
+        margin: 12px 0 0;
+      }
+      .pts {
+        margin: 14px 0 0;
+        padding-left: 20px;
+        font-size: 16px;
+        line-height: 25px;
+      }
+      .pts li {
+        margin-bottom: 6px;
+      }
+      .pts li:last-child {
+        margin-bottom: 0;
+      }
+      .lazy {
+        min-height: 210px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        padding: 0;
+        margin: 20px 0 12px;
+      }
+      .meta li,
+      .tags li {
+        font: 500 13px/18px var(--mono);
+        letter-spacing: 0.04em;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 12px;
+        color: var(--mute);
+        background: var(--surface-hi);
+      }
+      .more {
+        font-weight: 500;
+        color: var(--acc);
+        text-underline-offset: 4px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        transition: color 0.15s;
+      }
+      .more:hover {
+        color: var(--ink);
+      }
+      .win {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        overflow: hidden;
+        user-select: none;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface-hi);
+      }
+      .bar i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+      .bar svg {
+        margin-left: auto;
+        color: var(--mute);
+      }
+      .bar b {
+        margin-left: 8px;
+        font: 500 12px/1 var(--mono);
+        color: var(--mute);
+        font-variant-numeric: tabular-nums;
+      }
+      .bar-btn {
+        margin-left: auto;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--mute);
+        padding: 4px 10px;
+        font: 500 11px/14px var(--mono);
+        cursor: pointer;
+        transition:
+          color 0.15s,
+          border-color 0.15s,
+          background-color 0.15s;
+      }
+      .bar-btn:hover {
+        color: var(--ink);
+        border-color: var(--acc);
+        background: var(--surface-hi);
+      }
+      .pane {
+        padding: 14px;
+        display: grid;
+        gap: 8px;
+      }
+      .pane.anim {
+        animation: paneIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        text-align: left;
+        gap: 12px;
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--ink);
+        font: 500 13px/18px var(--mono);
+        cursor: pointer;
+        transition:
+          border-color 0.18s,
+          background-color 0.18s,
+          transform 0.18s;
+      }
+      .row:hover {
+        border-color: var(--line-hi);
+        background: rgba(238, 243, 239, 0.05);
+        transform: translateX(3px);
+      }
+      .row span:last-child {
+        color: var(--mute);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .row.ok {
+        border-color: color-mix(in srgb, var(--acc) 35%, var(--line));
+      }
+      .row.ok span:last-child {
+        color: var(--acc);
+      }
+      .row.ok span:last-child::before {
+        content: "✓";
+      }
+      .row.wait span:last-child::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--acc);
+        animation: pulseDot 1.4s ease-in-out infinite;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        padding: 8px 12px 0;
+        border-bottom: 1px solid var(--line);
+        overflow-x: auto;
+      }
+      .tab {
+        font: 500 12px/16px var(--mono);
+        padding: 7px 10px;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        border-radius: 6px 6px 0 0;
+        background: transparent;
+        color: var(--mute);
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          color 0.15s,
+          background-color 0.15s;
+      }
+      .tab:hover {
+        color: var(--ink);
+      }
+      .tab.on {
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 5px;
+      }
+      .grid button {
+        border: 0;
+        padding: 0;
+        aspect-ratio: 1.25;
+        border-radius: 3px;
+        background: var(--acc);
+        opacity: var(--o);
+        cursor: pointer;
+        transition:
+          opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 8ms),
+          transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.2s;
+      }
+      .grid button:hover,
+      .grid button.on {
+        transform: scale(0.84);
+        box-shadow: 0 0 0 1.5px var(--ink);
+      }
+      @keyframes paneIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes pulseDot {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+      .xp {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: clamp(16px, 3.5vw, 36px);
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .xp ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .xp li {
+        margin-bottom: 10px;
+      }
+      .xp li:last-child {
+        margin-bottom: 0;
+      }
+      .xp h3 {
+        font-size: clamp(22px, 2.8vw, 28px);
+      }
+      .xp-link {
+        color: var(--ink);
+        text-decoration-color: var(--line-hi);
+        text-underline-offset: 4px;
+        transition:
+          color 0.15s,
+          text-decoration-color 0.15s;
+      }
+      .xp-link:hover {
+        color: var(--acc);
+        text-decoration-color: var(--acc);
+      }
+      .stack {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+        margin-top: 32px;
+      }
+      .stack h3 {
+        font: 500 13px/18px var(--mono);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin-bottom: 12px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .tags li {
+        color: var(--ink);
+      }
+      .edu {
+        position: relative;
+        transition: border-color 0.15s;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: clamp(18px, 3vw, 24px);
+        box-shadow: var(--sh);
+      }
+      .edu h3 {
+        font-size: clamp(22px, 2.8vw, 28px);
+      }
+      .edu-sub {
+        margin: 6px 0 0;
+        color: var(--mute);
+      }
+      .about {
+        max-width: 40em;
+        font-size: clamp(18px, 2.2vw, 22px);
+        line-height: 1.5;
+        margin: 0;
+      }
+      .mail {
+        display: inline-block;
+        font: 500 clamp(20px, 4.6vw, 56px)/1.1 var(--sans);
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration-color: var(--acc);
+        text-underline-offset: 8px;
+        text-decoration-thickness: 2px;
+        overflow-wrap: anywhere;
+        margin: 16px 0 24px;
+        transition: color 0.15s;
+      }
+      .mail:hover {
+        color: var(--acc);
+      }
+      footer {
+        margin-top: clamp(56px, 7vw, 88px);
+        padding: 24px 0 calc(env(safe-area-inset-bottom, 0px) + 24px);
+        border-top: 1px solid var(--line);
+        color: var(--mute);
+        font-size: 14px;
+        line-height: 22px;
+      }
+      .ptr {
+        position: fixed;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+        z-index: 25;
+        opacity: 0;
+        transition: opacity 0.2s;
+        will-change: transform;
+      }
+      .ptr i {
+        display: block;
+        width: 14px;
+        height: 14px;
+        margin: -7px 0 0 -7px;
+        border-radius: 50%;
+        border: 1.5px solid var(--acc);
+        background: color-mix(in srgb, var(--acc) 18%, transparent);
+        transition:
+          transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 0.2s;
+      }
+      .ptr.hot i {
+        transform: scale(1.75);
+        background: color-mix(in srgb, var(--acc) 8%, transparent);
+      }
+      .ptr.dn i {
+        transform: scale(0.82);
+      }
+      .ptr.inv i {
+        border-color: #fff;
+        background: rgba(255, 255, 255, 0.28);
+      }
+      @media (hover: none), (pointer: coarse) {
+        .ptr,
+        .case::before,
+        .edu::before {
+          display: none;
+        }
+      }
+      @media (max-width: 960px) {
+        .case,
+        .xp {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .case:nth-of-type(even) .copy {
+          order: 0;
+        }
+      }
+      @media (max-width: 720px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        header.top .wrap {
+          flex-wrap: wrap;
+          padding-top: 6px;
+          padding-bottom: 6px;
+          gap: 2px 12px;
+        }
+        nav {
+          width: 100%;
+        }
+        nav ul {
+          justify-content: space-between;
+          width: 100%;
+          gap: 2px;
+        }
+        nav a.l {
+          padding: 0 6px;
+          font-size: 12px;
+        }
+        .btn {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+        body::after {
+          background-size: 48px 48px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+        .btn-ch > span:last-child {
+          display: none;
+        }
+        .row:hover,
+        .grid button:hover,
+        .grid button.on {
+          transform: none;
+        }
+        .ptr {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="root"></div>
+    <noscript
+      ><p style="padding: 24px">
+        This portfolio needs JavaScript. Email
+        <a href="mailto:bhandaribipinn@gmail.com">bhandaribipinn@gmail.com</a>.
+      </p></noscript
+    >
+    <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+    <script>
+      /* Structure follows Feature-Sliced Design layers, top to bottom:
    shared -> entities (data) -> features (interactive demos) -> widgets (page sections) -> app */
-const { useState, useEffect, useRef, memo } = React;
-const html = htm.bind(React.createElement);
-const FINE = matchMedia("(pointer: fine) and (hover: hover)").matches;
-const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const { useState, useEffect, useRef, memo } = React;
+      const html = htm.bind(React.createElement);
+      const FINE = matchMedia("(pointer: fine) and (hover: hover)").matches;
+      const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ========== shared ========== */
-const MAIL = "mailto:bhandaribipinn@gmail.com?subject=Hello%20Bipin";
-const Mark = () => html`<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><rect x="1" y="1" width="12" height="12" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg>`;
+      /* ========== shared ========== */
+      const MAIL = "mailto:bhandaribipinn@gmail.com?subject=Hello%20Bipin";
+      const Mark = () =>
+        html`<svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect
+            x="1"
+            y="1"
+            width="12"
+            height="12"
+            rx="3"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <circle cx="7" cy="7" r="2" fill="currentColor" />
+        </svg>`;
 
-/* Pointer listeners shared by every effect: one place to attach and clean up */
-function usePointer(handlers, enabled = true) {
-  useEffect(() => {
-    if (!enabled) return;
-    const d = document, root = d.documentElement, off = [];
-    const on = (t, e, f) => { t.addEventListener(e, f, { passive: true }); off.push(() => t.removeEventListener(e, f)); };
-    if (handlers.move) on(d, "pointermove", handlers.move);
-    if (handlers.down) on(d, "pointerdown", handlers.down);
-    if (handlers.up) on(d, "pointerup", handlers.up);
-    if (handlers.leave) { on(root, "pointerleave", handlers.leave); on(window, "blur", handlers.leave); }
-    if (handlers.scroll) on(window, "scroll", handlers.scroll);
-    return () => off.forEach((f) => f());
-  }, []);
-}
+      /* Pointer listeners shared by every effect: one place to attach and clean up */
+      function usePointer(handlers, enabled = true) {
+        useEffect(() => {
+          if (!enabled) return;
+          const d = document,
+            root = d.documentElement,
+            off = [];
+          const on = (t, e, f) => {
+            t.addEventListener(e, f, { passive: true });
+            off.push(() => t.removeEventListener(e, f));
+          };
+          if (handlers.move) on(d, "pointermove", handlers.move);
+          if (handlers.down) on(d, "pointerdown", handlers.down);
+          if (handlers.up) on(d, "pointerup", handlers.up);
+          if (handlers.leave) {
+            on(root, "pointerleave", handlers.leave);
+            on(window, "blur", handlers.leave);
+          }
+          if (handlers.scroll) on(window, "scroll", handlers.scroll);
+          return () => off.forEach((f) => f());
+        }, []);
+      }
 
-/* Mounts children only when near the viewport (keeps first paint light) */
-function Lazy({ children }) {
-  const ref = useRef(null), [seen, setSeen] = useState(!("IntersectionObserver" in window));
-  useEffect(() => {
-    if (seen) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { rootMargin: "300px" });
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, [seen]);
-  return html`<div className="lazy" ref=${ref}>${seen ? children : null}</div>`;
-}
+      /* Mounts children only when near the viewport (keeps first paint light) */
+      function Lazy({ children }) {
+        const ref = useRef(null),
+          [seen, setSeen] = useState(!("IntersectionObserver" in window));
+        useEffect(() => {
+          if (seen) return;
+          const io = new IntersectionObserver(
+            ([e]) => {
+              if (e.isIntersecting) {
+                setSeen(true);
+                io.disconnect();
+              }
+            },
+            { rootMargin: "300px" },
+          );
+          io.observe(ref.current);
+          return () => io.disconnect();
+        }, [seen]);
+        return html`<div className="lazy" ref=${ref}>
+          ${seen ? children : null}
+        </div>`;
+      }
 
-const RollBtn = memo(function RollBtn({ href, ghost, className, text }) {
-  const chars = Array.from(text);
-  const step = Math.min(44, Math.max(22, Math.round(320 / Math.max(chars.length - 1, 1))));
-  /* Plays one full roll per hover. Leaving mid-roll lets it finish; re-entering during a roll replays it after it ends. */
-  const ref = useRef(null), s = useRef({ run: false, again: false });
-  const play = () => {
-    const o = s.current;
-    if (REDUCED) return;
-    if (o.run) { o.again = true; return; }
-    o.run = true; ref.current.classList.add("run");
-  };
-  const end = (e) => {
-    if (!e.target.dataset.last) return;
-    const o = s.current, el = ref.current;
-    o.run = false; el.classList.remove("run");
-    if (o.again) { o.again = false; if (el.matches(":hover, :focus-visible")) requestAnimationFrame(play); }
-  };
-  return html`<a ref=${ref} onPointerEnter=${play} onFocus=${play} onAnimationEnd=${end} className=${`${className || (ghost ? "btn ghost" : "btn")} roll-trg`} href=${href} aria-label=${text}>
-    ${text === "Email me" ? html`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style=${{ flexShrink: 0 }}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>` : null}
-    <span className="btn-roll" aria-hidden="true" style=${{ "--step": step + "ms" }}>${chars.map((c, i) => {
-      const ch = c === " " ? "\u00A0" : c;
-      return html`<span className="btn-ch" key=${i} style=${{ "--i": i }}><span data-last=${i === chars.length - 1 ? "1" : undefined}>${ch}</span><span>${ch}</span></span>`;
-    })}</span>
-  </a>`;
-});
+      const RollBtn = memo(function RollBtn({ href, ghost, className, text }) {
+        const chars = Array.from(text);
+        const step = Math.min(
+          44,
+          Math.max(22, Math.round(320 / Math.max(chars.length - 1, 1))),
+        );
+        /* Plays one full roll per hover. Leaving mid-roll lets it finish; re-entering during a roll replays it after it ends. */
+        const ref = useRef(null),
+          s = useRef({ run: false, again: false });
+        const play = () => {
+          const o = s.current;
+          if (REDUCED) return;
+          if (o.run) {
+            o.again = true;
+            return;
+          }
+          o.run = true;
+          ref.current.classList.add("run");
+        };
+        const end = (e) => {
+          if (!e.target.dataset.last) return;
+          const o = s.current,
+            el = ref.current;
+          o.run = false;
+          el.classList.remove("run");
+          if (o.again) {
+            o.again = false;
+            if (el.matches(":hover, :focus-visible"))
+              requestAnimationFrame(play);
+          }
+        };
+        return html`<a
+          ref=${ref}
+          onPointerEnter=${play}
+          onFocus=${play}
+          onAnimationEnd=${end}
+          className=${`${className || (ghost ? "btn ghost" : "btn")} roll-trg`}
+          href=${href}
+          aria-label=${text}
+        >
+          ${
+            text === "Email me"
+              ? html`<svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                  style=${{ flexShrink: 0 }}
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>`
+              : null
+          }
+          <span
+            className="btn-roll"
+            aria-hidden="true"
+            style=${{ "--step": step + "ms" }}
+            >${chars.map((c, i) => {
+              const ch = c === " " ? "\u00A0" : c;
+              return html`<span
+                className="btn-ch"
+                key=${i}
+                style=${{ "--i": i }}
+                ><span data-last=${i === chars.length - 1 ? "1" : undefined}
+                  >${ch}</span
+                ><span>${ch}</span></span
+              >`;
+            })}</span
+          >
+        </a>`;
+      });
 
-/* ========== features: WebGL grid (loaded on fine pointers only, after idle) ========== */
-const FRAG = `
+      /* ========== features: WebGL grid (loaded on fine pointers only, after idle) ========== */
+      const FRAG = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -226,304 +1044,744 @@ void main(){
   gl_FragColor=vec4(COL*a,a);
 }`;
 
-function Shader() {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (!FINE) return;
-    let cleanup = () => {}, cancelled = false;
-    const boot = () => { if (!cancelled) cleanup = initGL(ref.current) || cleanup; };
-    const idle = window.requestIdleCallback ? requestIdleCallback(boot, { timeout: 1500 }) : setTimeout(boot, 300);
-    return () => { cancelled = true; (window.cancelIdleCallback || clearTimeout)(idle); cleanup(); };
-  }, []);
-  return html`<canvas className="bg-laser" ref=${ref} aria-hidden="true"></canvas>`;
-}
+      function Shader() {
+        const ref = useRef(null);
+        useEffect(() => {
+          if (!FINE) return;
+          let cleanup = () => {},
+            cancelled = false;
+          const boot = () => {
+            if (!cancelled) cleanup = initGL(ref.current) || cleanup;
+          };
+          const idle = window.requestIdleCallback
+            ? requestIdleCallback(boot, { timeout: 1500 })
+            : setTimeout(boot, 300);
+          return () => {
+            cancelled = true;
+            (window.cancelIdleCallback || clearTimeout)(idle);
+            cleanup();
+          };
+        }, []);
+        return html`<canvas
+          className="bg-laser"
+          ref=${ref}
+          aria-hidden="true"
+        ></canvas>`;
+      }
 
-function initGL(cv) {
-  const gl = cv.getContext("webgl", { antialias: false, alpha: true, powerPreference: "low-power" });
-  if (!gl) return;
-  const mk = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-  const pr = gl.createProgram();
-  gl.attachShader(pr, mk(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
-  gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FRAG));
-  gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn("Shader failed to link"); return; }
-  gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, "a");
-  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ["u_res", "u_t[0]", "u_hover", "u_cell", "u_dpr", "u_scroll"].forEach((n) => (U[n] = gl.getUniformLocation(pr, n)));
-  const N = 12, pts = Array.from({ length: N }, () => [0.5, 0.5]), tgt = [0.5, 0.5], flat = new Float32Array(N * 2);
-  let raf = 0, hover = 0, hoverTgt = 0, dim = 1, dimTgt = 1, dpr = 1;
-  const k = (v) => (REDUCED ? 1 : v);
-  const size = () => {
-    dpr = Math.min(devicePixelRatio || 1, 1.5);
-    cv.width = Math.max(1, cv.clientWidth * dpr); cv.height = Math.max(1, cv.clientHeight * dpr);
-    gl.viewport(0, 0, cv.width, cv.height);
-  };
-  const draw = () => {
-    hover += (hoverTgt - hover) * k(0.14);
-    if (hover < 0.002 && hoverTgt === 0) hover = 0;
-    dim += (dimTgt - dim) * k(0.16);
-    pts[0][0] += (tgt[0] - pts[0][0]) * k(0.25); pts[0][1] += (tgt[1] - pts[0][1]) * k(0.25);
-    for (let i = 1; i < N; i++) {
-      pts[i][0] += (pts[i - 1][0] - pts[i][0]) * k(0.32); pts[i][1] += (pts[i - 1][1] - pts[i][1]) * k(0.32);
-    }
-    pts.forEach((q, i) => { flat[i * 2] = q[0]; flat[i * 2 + 1] = q[1]; });
-    gl.uniform2f(U.u_res, cv.width, cv.height);
-    gl.uniform2fv(U["u_t[0]"], flat);
-    gl.uniform1f(U.u_hover, hover * dim); gl.uniform1f(U.u_cell, (innerWidth <= 720 ? 48 : 64) * dpr);
-    gl.uniform1f(U.u_dpr, dpr); gl.uniform1f(U.u_scroll, scrollY * dpr);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  };
-  const loop = () => {
-    draw();
-    const moving = Math.abs(pts[0][0] - pts[N - 1][0]) > 0.0005 || Math.abs(pts[0][1] - pts[N - 1][1]) > 0.0005;
-    raf = (hover > 0.002 || hoverTgt > 0 || moving || Math.abs(dimTgt - dim) > 0.005) ? requestAnimationFrame(loop) : 0;
-  };
-  const wake = () => { if (REDUCED) draw(); else if (!raf) raf = requestAnimationFrame(loop); };
-  const move = (e) => {
-    const nx = e.clientX / Math.max(1, innerWidth), ny = 1 - e.clientY / Math.max(1, innerHeight);
-    tgt[0] = nx; tgt[1] = ny;
-    if (hover === 0) pts.forEach((q) => { q[0] = nx; q[1] = ny; });
-    hoverTgt = 1;
-    dimTgt = e.target && e.target.closest && e.target.closest("a, button") ? 0.16 : 1;
-    wake();
-  };
-  const leave = () => { hoverTgt = 0; dimTgt = 1; wake(); };
-  const scroll = () => { if (hover > 0.002 || hoverTgt > 0) wake(); };
-  const off = [];
-  const on = (t, e, f) => { t.addEventListener(e, f, { passive: true }); off.push(() => t.removeEventListener(e, f)); };
-  on(document, "pointermove", move); on(document.documentElement, "pointerleave", leave);
-  on(window, "blur", leave); on(window, "scroll", scroll);
-  const ro = new ResizeObserver(() => { size(); draw(); }); ro.observe(cv);
-  size(); draw();
-  return () => {
-    cancelAnimationFrame(raf); off.forEach((f) => f()); ro.disconnect();
-    const x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext();
-  };
-}
+      function initGL(cv) {
+        const gl = cv.getContext("webgl", {
+          antialias: false,
+          alpha: true,
+          powerPreference: "low-power",
+        });
+        if (!gl) return;
+        const mk = (t, src) => {
+          const s = gl.createShader(t);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        };
+        const pr = gl.createProgram();
+        gl.attachShader(
+          pr,
+          mk(
+            gl.VERTEX_SHADER,
+            "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}",
+          ),
+        );
+        gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FRAG));
+        gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+          console.warn("Shader failed to link");
+          return;
+        }
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([-1, -1, 3, -1, -1, 3]),
+          gl.STATIC_DRAW,
+        );
+        const loc = gl.getAttribLocation(pr, "a");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const U = {};
+        ["u_res", "u_t[0]", "u_hover", "u_cell", "u_dpr", "u_scroll"].forEach(
+          (n) => (U[n] = gl.getUniformLocation(pr, n)),
+        );
+        const N = 12,
+          pts = Array.from({ length: N }, () => [0.5, 0.5]),
+          tgt = [0.5, 0.5],
+          flat = new Float32Array(N * 2);
+        let raf = 0,
+          hover = 0,
+          hoverTgt = 0,
+          dim = 1,
+          dimTgt = 1,
+          dpr = 1;
+        const k = (v) => (REDUCED ? 1 : v);
+        const size = () => {
+          dpr = Math.min(devicePixelRatio || 1, 1.5);
+          cv.width = Math.max(1, cv.clientWidth * dpr);
+          cv.height = Math.max(1, cv.clientHeight * dpr);
+          gl.viewport(0, 0, cv.width, cv.height);
+        };
+        const draw = () => {
+          hover += (hoverTgt - hover) * k(0.14);
+          if (hover < 0.002 && hoverTgt === 0) hover = 0;
+          dim += (dimTgt - dim) * k(0.16);
+          pts[0][0] += (tgt[0] - pts[0][0]) * k(0.25);
+          pts[0][1] += (tgt[1] - pts[0][1]) * k(0.25);
+          for (let i = 1; i < N; i++) {
+            pts[i][0] += (pts[i - 1][0] - pts[i][0]) * k(0.32);
+            pts[i][1] += (pts[i - 1][1] - pts[i][1]) * k(0.32);
+          }
+          pts.forEach((q, i) => {
+            flat[i * 2] = q[0];
+            flat[i * 2 + 1] = q[1];
+          });
+          gl.uniform2f(U.u_res, cv.width, cv.height);
+          gl.uniform2fv(U["u_t[0]"], flat);
+          gl.uniform1f(U.u_hover, hover * dim);
+          gl.uniform1f(U.u_cell, (innerWidth <= 720 ? 48 : 64) * dpr);
+          gl.uniform1f(U.u_dpr, dpr);
+          gl.uniform1f(U.u_scroll, scrollY * dpr);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+        const loop = () => {
+          draw();
+          const moving =
+            Math.abs(pts[0][0] - pts[N - 1][0]) > 0.0005 ||
+            Math.abs(pts[0][1] - pts[N - 1][1]) > 0.0005;
+          raf =
+            hover > 0.002 ||
+            hoverTgt > 0 ||
+            moving ||
+            Math.abs(dimTgt - dim) > 0.005
+              ? requestAnimationFrame(loop)
+              : 0;
+        };
+        const wake = () => {
+          if (REDUCED) draw();
+          else if (!raf) raf = requestAnimationFrame(loop);
+        };
+        const move = (e) => {
+          const nx = e.clientX / Math.max(1, innerWidth),
+            ny = 1 - e.clientY / Math.max(1, innerHeight);
+          tgt[0] = nx;
+          tgt[1] = ny;
+          if (hover === 0)
+            pts.forEach((q) => {
+              q[0] = nx;
+              q[1] = ny;
+            });
+          hoverTgt = 1;
+          dimTgt =
+            e.target && e.target.closest && e.target.closest("a, button")
+              ? 0.16
+              : 1;
+          wake();
+        };
+        const leave = () => {
+          hoverTgt = 0;
+          dimTgt = 1;
+          wake();
+        };
+        const scroll = () => {
+          if (hover > 0.002 || hoverTgt > 0) wake();
+        };
+        const off = [];
+        const on = (t, e, f) => {
+          t.addEventListener(e, f, { passive: true });
+          off.push(() => t.removeEventListener(e, f));
+        };
+        on(document, "pointermove", move);
+        on(document.documentElement, "pointerleave", leave);
+        on(window, "blur", leave);
+        on(window, "scroll", scroll);
+        const ro = new ResizeObserver(() => {
+          size();
+          draw();
+        });
+        ro.observe(cv);
+        size();
+        draw();
+        return () => {
+          cancelAnimationFrame(raf);
+          off.forEach((f) => f());
+          ro.disconnect();
+          const x = gl.getExtension("WEBGL_lose_context");
+          if (x) x.loseContext();
+        };
+      }
 
-function CursorDot() {
-  const ref = useRef(null), s = useRef({ x: -40, y: -40, tx: -40, ty: -40, raf: 0, on: false });
-  const run = FINE && !REDUCED;
-  const tick = () => {
-    const o = s.current, el = ref.current;
-    o.x += (o.tx - o.x) * 0.2; o.y += (o.ty - o.y) * 0.2;
-    el.style.transform = `translate3d(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px,0)`;
-    o.raf = Math.abs(o.tx - o.x) > 0.2 || Math.abs(o.ty - o.y) > 0.2 ? requestAnimationFrame(tick) : 0;
-  };
-  usePointer({
-    move: (e) => {
-      if (e.pointerType && e.pointerType !== "mouse") return;
-      const o = s.current, el = ref.current;
-      o.tx = e.clientX; o.ty = e.clientY;
-      if (!o.on) { o.x = o.tx; o.y = o.ty; o.on = true; el.style.opacity = "1"; }
-      const hit = e.target && e.target.closest && e.target.closest("a, button");
-      el.classList.toggle("hot", Boolean(hit));
-      el.classList.toggle("inv", Boolean(hit && hit.matches(".btn:not(.ghost)")));
-      if (!o.raf) o.raf = requestAnimationFrame(tick);
-    },
-    leave: () => { s.current.on = false; ref.current.style.opacity = "0"; ref.current.classList.remove("hot", "dn", "inv"); },
-    down: () => ref.current.classList.add("dn"),
-    up: () => ref.current.classList.remove("dn"),
-  }, run);
-  return run ? html`<div className="ptr" ref=${ref} aria-hidden="true"><i></i></div>` : null;
-}
+      function CursorDot() {
+        const ref = useRef(null),
+          s = useRef({ x: -40, y: -40, tx: -40, ty: -40, raf: 0, on: false });
+        const run = FINE && !REDUCED;
+        const tick = () => {
+          const o = s.current,
+            el = ref.current;
+          o.x += (o.tx - o.x) * 0.2;
+          o.y += (o.ty - o.y) * 0.2;
+          el.style.transform = `translate3d(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px,0)`;
+          o.raf =
+            Math.abs(o.tx - o.x) > 0.2 || Math.abs(o.ty - o.y) > 0.2
+              ? requestAnimationFrame(tick)
+              : 0;
+        };
+        usePointer(
+          {
+            move: (e) => {
+              if (e.pointerType && e.pointerType !== "mouse") return;
+              const o = s.current,
+                el = ref.current;
+              o.tx = e.clientX;
+              o.ty = e.clientY;
+              if (!o.on) {
+                o.x = o.tx;
+                o.y = o.ty;
+                o.on = true;
+                el.style.opacity = "1";
+              }
+              const hit =
+                e.target && e.target.closest && e.target.closest("a, button");
+              el.classList.toggle("hot", Boolean(hit));
+              el.classList.toggle(
+                "inv",
+                Boolean(hit && hit.matches(".btn:not(.ghost)")),
+              );
+              if (!o.raf) o.raf = requestAnimationFrame(tick);
+            },
+            leave: () => {
+              s.current.on = false;
+              ref.current.style.opacity = "0";
+              ref.current.classList.remove("hot", "dn", "inv");
+            },
+            down: () => ref.current.classList.add("dn"),
+            up: () => ref.current.classList.remove("dn"),
+          },
+          run,
+        );
+        return run
+          ? html`<div className="ptr" ref=${ref} aria-hidden="true">
+              <i></i>
+            </div>`
+          : null;
+      }
 
-/* ========== features: project demo windows ========== */
-const SafetyWin = memo(function SafetyWin() {
-  const [safe, setSafe] = useState([true, true, false, true, true, false]);
-  const count = safe.filter(Boolean).length;
-  const toggle = (idx) => setSafe((s) => s.map((v, i) => (i === idx ? !v : v)));
-  const pingAll = () => setSafe((s) => (s.every(Boolean) ? [true, false, false, true, false, true] : s.map(() => true)));
-  return html`<div className="win">
-    <div className="bar"><i></i><i></i><i></i><b>safety-check · ${count}/${safe.length} safe</b>
-      <button type="button" className="bar-btn" onClick=${pingAll}>${count === safe.length ? "Simulate alert" : "Confirm all"}</button>
-    </div>
-    <div className="pane">${safe.map((ok, idx) => html`<button type="button" className=${"row " + (ok ? "ok" : "wait")} key=${idx} onClick=${() => toggle(idx)}>
-      <span>Family member ${idx + 1}</span><span>${ok ? "Safe" : "Awaiting reply…"}</span>
-    </button>`)}</div>
-  </div>`;
-});
+      /* ========== features: project demo windows ========== */
+      const SafetyWin = memo(function SafetyWin() {
+        const [safe, setSafe] = useState([
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+        ]);
+        const count = safe.filter(Boolean).length;
+        const toggle = (idx) =>
+          setSafe((s) => s.map((v, i) => (i === idx ? !v : v)));
+        const pingAll = () =>
+          setSafe((s) =>
+            s.every(Boolean)
+              ? [true, false, false, true, false, true]
+              : s.map(() => true),
+          );
+        return html`<div className="win">
+          <div className="bar">
+            <i></i><i></i><i></i
+            ><b>safety-check · ${count}/${safe.length} safe</b>
+            <button type="button" className="bar-btn" onClick=${pingAll}>
+              ${count === safe.length ? "Simulate alert" : "Confirm all"}
+            </button>
+          </div>
+          <div className="pane">
+            ${safe.map(
+              (ok, idx) =>
+                html`<button
+                  type="button"
+                  className=${"row " + (ok ? "ok" : "wait")}
+                  key=${idx}
+                  onClick=${() => toggle(idx)}
+                >
+                  <span>Family member ${idx + 1}</span
+                  ><span>${ok ? "Safe" : "Awaiting reply…"}</span>
+                </button>`,
+            )}
+          </div>
+        </div>`;
+      });
 
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Wk"];
-const makeSprint = (seed) => Array.from({ length: 48 }, (_, i) => Number((0.18 + (((i * (seed + 5) + Math.floor(i / 8) * (seed + 2)) % 5) / 5) * 0.78).toFixed(2)));
+      const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Wk"];
+      const makeSprint = (seed) =>
+        Array.from({ length: 48 }, (_, i) =>
+          Number(
+            (
+              0.18 +
+              (((i * (seed + 5) + Math.floor(i / 8) * (seed + 2)) % 5) / 5) *
+                0.78
+            ).toFixed(2),
+          ),
+        );
 
-const HeatWin = memo(function HeatWin() {
-  const [sprint, setSprint] = useState(1);
-  const [cells, setCells] = useState(() => makeSprint(1));
-  const [focus, setFocus] = useState(null);
-  const avg = Math.round((cells.reduce((a, b) => a + b, 0) / cells.length) * 100);
-  const bump = (idx) => setCells((cs) => cs.map((v, i) => (i === idx ? (v > 0.85 ? 0.2 : Number((v + 0.25).toFixed(2))) : v)));
-  const nextSprint = () => { const n = (sprint % 3) + 1; setSprint(n); setCells(makeSprint(n)); setFocus(null); };
-  const readout = focus !== null ? `W${Math.floor(focus / 8) + 1} · ${DAYS[focus % 8]} · ${Math.round(cells[focus] * 100)}%` : `Sprint ${sprint} · ${avg}% avg`;
-  return html`<div className="win">
-    <div className="bar"><i></i><i></i><i></i><b>utilization · ${readout}</b>
-      <button type="button" className="bar-btn" onClick=${nextSprint}>Next sprint</button>
-    </div>
-    <div className="pane"><div className="grid">${cells.map((o, i) => html`<button type="button" key=${i} className=${focus === i ? "on" : ""} aria-label=${`Week ${Math.floor(i / 8) + 1} ${DAYS[i % 8]}: ${Math.round(o * 100)}% utilization`} style=${{ "--o": o, "--i": i }} onMouseEnter=${() => setFocus(i)} onMouseLeave=${() => setFocus(null)} onFocus=${() => setFocus(i)} onBlur=${() => setFocus(null)} onClick=${() => bump(i)}></button>`)}</div></div>
-  </div>`;
-});
+      const HeatWin = memo(function HeatWin() {
+        const [sprint, setSprint] = useState(1);
+        const [cells, setCells] = useState(() => makeSprint(1));
+        const [focus, setFocus] = useState(null);
+        const avg = Math.round(
+          (cells.reduce((a, b) => a + b, 0) / cells.length) * 100,
+        );
+        const bump = (idx) =>
+          setCells((cs) =>
+            cs.map((v, i) =>
+              i === idx ? (v > 0.85 ? 0.2 : Number((v + 0.25).toFixed(2))) : v,
+            ),
+          );
+        const nextSprint = () => {
+          const n = (sprint % 3) + 1;
+          setSprint(n);
+          setCells(makeSprint(n));
+          setFocus(null);
+        };
+        const readout =
+          focus !== null
+            ? `W${Math.floor(focus / 8) + 1} · ${DAYS[focus % 8]} · ${Math.round(cells[focus] * 100)}%`
+            : `Sprint ${sprint} · ${avg}% avg`;
+        return html`<div className="win">
+          <div className="bar">
+            <i></i><i></i><i></i><b>utilization · ${readout}</b>
+            <button type="button" className="bar-btn" onClick=${nextSprint}>
+              Next sprint
+            </button>
+          </div>
+          <div className="pane">
+            <div className="grid">
+              ${cells.map((o, i) => html`<button type="button" key=${i} className=${focus === i ? "on" : ""} aria-label=${`Week ${Math.floor(i / 8) + 1} ${DAYS[i % 8]}: ${Math.round(o * 100)}% utilization`} style=${{ "--o": o, "--i": i }} onMouseEnter=${() => setFocus(i)} onMouseLeave=${() => setFocus(null)} onFocus=${() => setFocus(i)} onBlur=${() => setFocus(null)} onClick=${() => bump(i)}></button>`)}
+            </div>
+          </div>
+        </div>`;
+      });
 
-const WS_TABS = [
-  { label: "Gmail · Account A", part: "acct-a", rows: [["Inbox", "12 unread · local"], ["Partition", "isolated: acct-a"], ["Sync engine", "polling · 30s"], ["Labels", "6 cached"]] },
-  { label: "Calendar · Account B", part: "acct-b", rows: [["Next event", "Standup · 10:00"], ["Partition", "isolated: acct-b"], ["Notification", "deep link ready"], ["Reminders", "3 scheduled"]] },
-  { label: "Drive", part: "local", rows: [["Offline index", "cached locally"], ["Recent file", "Q4-roadmap.pdf"], ["Auth session", "Django token"], ["Storage", "local-first"]] },
-];
+      const WS_TABS = [
+        {
+          label: "Gmail · Account A",
+          part: "acct-a",
+          rows: [
+            ["Inbox", "12 unread · local"],
+            ["Partition", "isolated: acct-a"],
+            ["Sync engine", "polling · 30s"],
+            ["Labels", "6 cached"],
+          ],
+        },
+        {
+          label: "Calendar · Account B",
+          part: "acct-b",
+          rows: [
+            ["Next event", "Standup · 10:00"],
+            ["Partition", "isolated: acct-b"],
+            ["Notification", "deep link ready"],
+            ["Reminders", "3 scheduled"],
+          ],
+        },
+        {
+          label: "Drive",
+          part: "local",
+          rows: [
+            ["Offline index", "cached locally"],
+            ["Recent file", "Q4-roadmap.pdf"],
+            ["Auth session", "Django token"],
+            ["Storage", "local-first"],
+          ],
+        },
+      ];
 
-const DesktopWin = memo(function DesktopWin() {
-  const [tab, setTab] = useState(0), [ping, setPing] = useState(null);
-  const cur = WS_TABS[tab];
-  return html`<div className="win">
-    <div className="bar"><i></i><i></i><i></i><b>workspace · ${cur.part}</b><${Mark} /></div>
-    <div className="tabs" role="tablist" aria-label="Workspace tabs">${WS_TABS.map((t, idx) => html`<button type="button" role="tab" aria-selected=${tab === idx} className=${"tab" + (tab === idx ? " on" : "")} key=${t.label} onClick=${() => { setTab(idx); setPing(null); }}>${t.label}</button>`)}</div>
-    <div className="pane anim" key=${tab}>${cur.rows.map(([k, v], idx) => html`<button type="button" className=${"row" + (ping === idx ? " ok" : "")} key=${k} onClick=${() => setPing(ping === idx ? null : idx)}>
-      <span>${k}</span><span>${ping === idx ? "Synced" : v}</span>
-    </button>`)}</div>
-  </div>`;
-});
+      const DesktopWin = memo(function DesktopWin() {
+        const [tab, setTab] = useState(0),
+          [ping, setPing] = useState(null);
+        const cur = WS_TABS[tab];
+        return html`<div className="win">
+          <div className="bar">
+            <i></i><i></i><i></i><b>workspace · ${cur.part}</b><${Mark} />
+          </div>
+          <div className="tabs" role="tablist" aria-label="Workspace tabs">
+            ${WS_TABS.map(
+              (t, idx) =>
+                html`<button
+                  type="button"
+                  role="tab"
+                  aria-selected=${tab === idx}
+                  className=${"tab" + (tab === idx ? " on" : "")}
+                  key=${t.label}
+                  onClick=${() => {
+                    setTab(idx);
+                    setPing(null);
+                  }}
+                >
+                  ${t.label}
+                </button>`,
+            )}
+          </div>
+          <div className="pane anim" key=${tab}>
+            ${cur.rows.map(
+              ([k, v], idx) =>
+                html`<button
+                  type="button"
+                  className=${"row" + (ping === idx ? " ok" : "")}
+                  key=${k}
+                  onClick=${() => setPing(ping === idx ? null : idx)}
+                >
+                  <span>${k}</span><span>${ping === idx ? "Synced" : v}</span>
+                </button>`,
+            )}
+          </div>
+        </div>`;
+      });
 
-/* ========== entities: content ========== */
-const CASES = [
-  { id: "safety", year: "2024–2026", title: "Japanese emergency safety-check system",
-    points: [
-      "Built the Django REST backend that lets family members confirm each other’s safety after an earthquake.",
-      "Delivered Firebase push alerts to Android devices.",
-      "Covered the full lifecycle, from scheduling to per-device acknowledgment, with async jobs that retry and log errors per job.",
-      "Added an admin dashboard and CSV exports.",
-      "Containerized it for production with Docker Compose, Nginx and Certbot."],
-    facts: ["Role: backend", "Django REST", "Firebase", "Redis", "Docker"], Win: SafetyWin },
-  { id: "erp", year: "2024–2026", title: "Enterprise resource & project management SaaS",
-    points: [
-      "Built the data-heavy frontends: dense tables, resource-utilization heatmaps and IAM forms with granular role assignment.",
-      "Architected the apps with Feature-Sliced Design (app, pages, widgets, features, entities, shared) in a Turborepo monorepo on React, TypeScript and Vite.",
-      "Split bundles by route with React.lazy and Suspense, and used memoized tables and virtualized lists to keep screens fast.",
-      "Handled data with TanStack Query, Table and Form, validated with Zod.",
-      "Documented shared Tailwind components in Storybook and covered them with Vitest tests."],
-    facts: ["Role: frontend", "React", "FSD", "Code splitting", "TanStack", "Storybook"], Win: HeatWin },
-  { id: "desktop", year: "2024–2026", title: "Google Workspace desktop app",
-    points: [
-      "Built a cross-platform Electron app that puts Gmail, Calendar and Drive in one window.",
-      "Kept email, tokens and settings on the user’s machine (local-first).",
-      "Added tabs that detach and merge across windows, and isolated session partitions so several Google accounts run at once.",
-      "Built a background polling engine that sends native notifications with deep links.",
-      "Used Django for authentication only."],
-    facts: ["Role: full-stack", "Electron", "Django", "Local-first"], Win: DesktopWin },
-];
+      /* ========== entities: content ========== */
+      const CASES = [
+        {
+          id: "safety",
+          year: "2024–2026",
+          title: "Japanese emergency safety-check system",
+          points: [
+            "Built the Django REST backend that lets family members confirm each other’s safety after an earthquake.",
+            "Delivered Firebase push alerts to Android devices.",
+            "Covered the full lifecycle, from scheduling to per-device acknowledgment, with async jobs that retry and log errors per job.",
+            "Added an admin dashboard and CSV exports.",
+            "Containerized it for production with Docker Compose, Nginx and Certbot.",
+          ],
+          facts: [
+            "Role: backend",
+            "Django REST",
+            "Firebase",
+            "Redis",
+            "Docker",
+          ],
+          Win: SafetyWin,
+        },
+        {
+          id: "erp",
+          year: "2024–2026",
+          title: "Enterprise resource & project management SaaS",
+          points: [
+            "Built the data-heavy frontends: dense tables, resource-utilization heatmaps and IAM forms with granular role assignment.",
+            "Architected the apps with Feature-Sliced Design (app, pages, widgets, features, entities, shared) in a Turborepo monorepo on React, TypeScript and Vite.",
+            "Split bundles by route with React.lazy and Suspense, and used memoized tables and virtualized lists to keep screens fast.",
+            "Handled data with TanStack Query, Table and Form, validated with Zod.",
+            "Documented shared Tailwind components in Storybook and covered them with Vitest tests.",
+          ],
+          facts: [
+            "Role: frontend",
+            "React",
+            "FSD",
+            "Code splitting",
+            "TanStack",
+            "Storybook",
+          ],
+          Win: HeatWin,
+        },
+        {
+          id: "desktop",
+          year: "2024–2026",
+          title: "Google Workspace desktop app",
+          points: [
+            "Built a cross-platform Electron app that puts Gmail, Calendar and Drive in one window.",
+            "Kept email, tokens and settings on the user’s machine (local-first).",
+            "Added tabs that detach and merge across windows, and isolated session partitions so several Google accounts run at once.",
+            "Built a background polling engine that sends native notifications with deep links.",
+            "Used Django for authentication only.",
+          ],
+          facts: ["Role: full-stack", "Electron", "Django", "Local-first"],
+          Win: DesktopWin,
+        },
+      ];
 
-const STACK = [
-  ["Frontend", ["React.js", "Next.js", "TypeScript", "Vite", "Tailwind CSS", "Material UI", "Chakra UI", "TanStack", "Zod", "Zustand", "Redux", "Storybook", "Vitest"]],
-  ["Backend", ["Python", "Django", "Django REST Framework", "FastAPI", "NestJS", "PostgreSQL", "Redis", "Django RQ"]],
-  ["Delivery", ["Docker", "Git", "CI/CD", "Turborepo", "Nginx"]]];
+      const STACK = [
+        [
+          "Frontend",
+          [
+            "React.js",
+            "Next.js",
+            "TypeScript",
+            "Vite",
+            "Tailwind CSS",
+            "Material UI",
+            "Chakra UI",
+            "TanStack",
+            "Zod",
+            "Zustand",
+            "Redux",
+            "Storybook",
+            "Vitest",
+          ],
+        ],
+        [
+          "Backend",
+          [
+            "Python",
+            "Django",
+            "Django REST Framework",
+            "FastAPI",
+            "NestJS",
+            "PostgreSQL",
+            "Redis",
+            "Django RQ",
+          ],
+        ],
+        ["Delivery", ["Docker", "Git", "CI/CD", "Turborepo", "Nginx"]],
+      ];
 
-/* ========== widgets: page sections ========== */
-const Header = () => html`<header className="top"><div className="wrap">
-  <a className="brand" href="#main" translate="no">Bipin Bhandari</a>
-  <nav aria-label="Primary"><ul>
-    <li><${RollBtn} className="l" href="#work" text="Works" /></li>
-    <li><${RollBtn} className="l" href="#experience" text="Experience" /></li>
-    <li><${RollBtn} className="l" href="#education" text="Education" /></li>
-    <li><${RollBtn} href=${MAIL} text="Email me" /></li>
-  </ul></nav>
-</div></header>`;
+      /* ========== widgets: page sections ========== */
+      const Header = () =>
+        html`<header className="top">
+          <div className="wrap">
+            <a className="brand" href="#main" translate="no">Bipin Bhandari</a>
+            <nav aria-label="Primary">
+              <ul>
+                <li><${RollBtn} className="l" href="#work" text="Works" /></li>
+                <li>
+                  <${RollBtn}
+                    className="l"
+                    href="#experience"
+                    text="Experience"
+                  />
+                </li>
+                <li>
+                  <${RollBtn}
+                    className="l"
+                    href="#education"
+                    text="Education"
+                  />
+                </li>
+                <li><${RollBtn} href=${MAIL} text="Email me" /></li>
+              </ul>
+            </nav>
+          </div>
+        </header>`;
 
-const Hero = () => html`<section className="hero"><div className="wrap">
-  <div className="hero-pill"><i aria-hidden="true"></i><span>Open to new roles · Kathmandu</span></div>
-  <h1 translate="no">Bipin Bhandari</h1>
-  <p className="sub">I’m a software engineer who builds full-stack apps with Python, Django, FastAPI, React, Next.js, and Vue.</p>
-  <div className="actions">
-    <${RollBtn} href=${MAIL} text="Email me" />
-    <${RollBtn} href="#work" ghost=${true} text="See works ↓" />
-  </div>
-</div></section>`;
+      const Hero = () =>
+        html`<section className="hero">
+          <div className="wrap">
+            <div className="hero-pill">
+              <i aria-hidden="true"></i
+              ><span>Open to new roles · Kathmandu</span>
+            </div>
+            <h1 translate="no">Bipin Bhandari</h1>
+            <p className="sub">
+              I’m a software engineer who builds full-stack apps with Python,
+              Django, FastAPI, React, Next.js, and Vue.
+            </p>
+            <div className="actions">
+              <${RollBtn} href=${MAIL} text="Email me" />
+              <${RollBtn} href="#work" ghost=${true} text="See works ↓" />
+            </div>
+          </div>
+        </section>`;
 
-function Work() {
-  const secRef = useRef(null), st = useRef({ raf: 0, lx: -9999, ly: -9999, cards: [] });
-  const update = () => {
-    const s = st.current; s.raf = 0;
-    const rects = s.cards.map((el) => el.getBoundingClientRect());
-    s.cards.forEach((el, idx) => {
-      const r = rects[idx], { lx, ly } = s;
-      const inside = lx >= r.left && lx <= r.right && ly >= r.top && ly <= r.bottom;
-      const cx = Math.max(r.left, Math.min(lx, r.right)), cy = Math.max(r.top, Math.min(ly, r.bottom));
-      const dist = inside ? Math.min(lx - r.left, r.right - lx, ly - r.top, r.bottom - ly) : Math.hypot(lx - cx, ly - cy);
-      const range = inside ? 150 : 220;
-      const alpha = dist < range ? Math.pow(1 - dist / range, 0.65) : 0;
-      el.style.setProperty("--edge", alpha > 0.01 ? alpha.toFixed(3) : "0");
-      if (alpha > 0.01) { el.style.setProperty("--mx", `${(lx - r.left).toFixed(1)}px`); el.style.setProperty("--my", `${(ly - r.top).toFixed(1)}px`); }
-    });
-  };
-  useEffect(() => { st.current.cards = Array.from(document.querySelectorAll(".case, .edu")); }, []);
-  usePointer({
-    move: (e) => {
-      if (e.pointerType && e.pointerType !== "mouse") return;
-      const s = st.current; s.lx = e.clientX; s.ly = e.clientY;
-      if (!s.raf) s.raf = requestAnimationFrame(update);
-    },
-    leave: () => { const s = st.current; cancelAnimationFrame(s.raf); s.raf = 0; s.cards.forEach((el) => el.style.setProperty("--edge", "0")); },
-  }, FINE);
-  return html`<section id="work" ref=${secRef}><div className="wrap">
-    <div className="head"><h2>Works</h2><p className="label">3 products · client work</p></div>
-    ${CASES.map((c) => html`<article className="case" key=${c.id}>
-      <div className="copy">
-        <p className="label">${c.year}</p>
-        <h3 style=${{ marginTop: 8 }}>${c.title}</h3>
-        <ul className="pts">${c.points.map((p) => html`<li key=${p}>${p}</li>`)}</ul>
-        <ul className="meta">${c.facts.map((f) => html`<li key=${f}>${f}</li>`)}</ul>
-        <a className="more" href=${MAIL + "%3A%20" + encodeURIComponent(c.title)}>Ask me about this project</a>
-      </div>
-      <${Lazy}><${c.Win} /><//>
-    </article>`)}
-  </div></section>`;
-}
+      function Work() {
+        const secRef = useRef(null),
+          st = useRef({ raf: 0, lx: -9999, ly: -9999, cards: [] });
+        const update = () => {
+          const s = st.current;
+          s.raf = 0;
+          const rects = s.cards.map((el) => el.getBoundingClientRect());
+          s.cards.forEach((el, idx) => {
+            const r = rects[idx],
+              { lx, ly } = s;
+            const inside =
+              lx >= r.left && lx <= r.right && ly >= r.top && ly <= r.bottom;
+            const cx = Math.max(r.left, Math.min(lx, r.right)),
+              cy = Math.max(r.top, Math.min(ly, r.bottom));
+            const dist = inside
+              ? Math.min(lx - r.left, r.right - lx, ly - r.top, r.bottom - ly)
+              : Math.hypot(lx - cx, ly - cy);
+            const range = inside ? 150 : 220;
+            const alpha = dist < range ? Math.pow(1 - dist / range, 0.65) : 0;
+            el.style.setProperty(
+              "--edge",
+              alpha > 0.01 ? alpha.toFixed(3) : "0",
+            );
+            if (alpha > 0.01) {
+              el.style.setProperty("--mx", `${(lx - r.left).toFixed(1)}px`);
+              el.style.setProperty("--my", `${(ly - r.top).toFixed(1)}px`);
+            }
+          });
+        };
+        useEffect(() => {
+          st.current.cards = Array.from(
+            document.querySelectorAll(".case, .edu"),
+          );
+        }, []);
+        usePointer(
+          {
+            move: (e) => {
+              if (e.pointerType && e.pointerType !== "mouse") return;
+              const s = st.current;
+              s.lx = e.clientX;
+              s.ly = e.clientY;
+              if (!s.raf) s.raf = requestAnimationFrame(update);
+            },
+            leave: () => {
+              const s = st.current;
+              cancelAnimationFrame(s.raf);
+              s.raf = 0;
+              s.cards.forEach((el) => el.style.setProperty("--edge", "0"));
+            },
+          },
+          FINE,
+        );
+        return html`<section id="work" ref=${secRef}>
+          <div className="wrap">
+            <div className="head">
+              <h2>Works</h2>
+              <p className="label">3 products · client work</p>
+            </div>
+            ${CASES.map(
+              (c) =>
+                html`<article className="case" key=${c.id}>
+                  <div className="copy">
+                    <p className="label">${c.year}</p>
+                    <h3 style=${{ marginTop: 8 }}>${c.title}</h3>
+                    <ul className="pts">
+                      ${c.points.map((p) => html`<li key=${p}>${p}</li>`)}
+                    </ul>
+                    <ul className="meta">
+                      ${c.facts.map((f) => html`<li key=${f}>${f}</li>`)}
+                    </ul>
+                    <a
+                      className="more"
+                      href=${MAIL + "%3A%20" + encodeURIComponent(c.title)}
+                      >Ask me about this project</a
+                    >
+                  </div>
+                  <${Lazy}><${c.Win} /><//>
+                </article>`,
+            )}
+          </div>
+        </section>`;
+      }
 
-const Job = ({ title, href, company, place, dates, points }) => html`<div className="xp"><div>
-  <h3>${title}</h3>
-  <p className="label" style=${{ margin: "8px 0 0" }}><a className="xp-link" href=${href} target="_blank" rel="noopener noreferrer">${company} ↗</a> · ${place}</p>
-  <p className="label" style=${{ margin: "4px 0 0" }}>${dates}</p></div>
-  <ul>${points.map((p) => html`<li key=${p}>${p}</li>`)}</ul></div>`;
+      const Job = ({ title, href, company, place, dates, points }) =>
+        html`<div className="xp">
+          <div>
+            <h3>${title}</h3>
+            <p className="label" style=${{ margin: "8px 0 0" }}>
+              <a
+                className="xp-link"
+                href=${href}
+                target="_blank"
+                rel="noopener noreferrer"
+                >${company} ↗</a
+              >
+              · ${place}
+            </p>
+            <p className="label" style=${{ margin: "4px 0 0" }}>${dates}</p>
+          </div>
+          <ul>
+            ${points.map((p) => html`<li key=${p}>${p}</li>`)}
+          </ul>
+        </div>`;
 
-const Experience = () => html`<section id="experience"><div className="wrap">
-  <div className="head"><h2>Experience</h2></div>
-  <${Job} title="Software Developer" href="https://cloco.co.jp/en/" company="Cloco Nepal" place="Lalitpur" dates=${"Dec\u00A02024 – Nov\u00A02026"} points=${[
-    "Shipped full-stack apps for several clients with React.js, Next.js, TypeScript and Django, sharing UI components and configs in a Turborepo monorepo.",
-    "Wrote REST APIs with Django REST Framework, secured by JWT authentication and role-based authorization.",
-    "Cut response times with Redis caching and moved long-running work to Django RQ background jobs.",
-    "Deployed Dockerized Django apps with Nginx, Gunicorn and Let’s Encrypt HTTPS, and worked with QA and Product in sprints."]} />
-  <${Job} title="Frontend Developer" href="https://quantumctech.com/" company="Quantum Compilers Technology" place="Remote" dates=${"Jun\u00A02023 – Dec\u00A02024"} points=${[
-    "Built responsive interfaces with React, Next.js, Tailwind CSS and TypeScript.",
-    "Implemented user authentication, dynamic routing and API integration.",
-    "Managed state with React Query, Redux and Zustand."]} />
-  <div className="stack">${STACK.map(([t, items]) => html`<div key=${t}><h3>${t}</h3><ul className="tags">${items.map((i) => html`<li key=${i}>${i}</li>`)}</ul></div>`)}</div>
-</div></section>`;
+      const Experience = () =>
+        html`<section id="experience">
+          <div className="wrap">
+            <div className="head"><h2>Experience</h2></div>
+            <${Job}
+              title="Software Developer"
+              href="https://cloco.co.jp/en/"
+              company="Cloco Nepal"
+              place="Lalitpur"
+              dates=${"Dec\u00A02024 – Nov\u00A02026"}
+              points=${[
+                "Shipped full-stack apps for several clients with React.js, Next.js, TypeScript and Django, sharing UI components and configs in a Turborepo monorepo.",
+                "Wrote REST APIs with Django REST Framework, secured by JWT authentication and role-based authorization.",
+                "Cut response times with Redis caching and moved long-running work to Django RQ background jobs.",
+                "Deployed Dockerized Django apps with Nginx, Gunicorn and Let’s Encrypt HTTPS, and worked with QA and Product in sprints.",
+              ]}
+            />
+            <${Job}
+              title="Frontend Developer"
+              href="https://quantumctech.com/"
+              company="Quantum Compilers Technology"
+              place="Remote"
+              dates=${"Jun\u00A02023 – Dec\u00A02024"}
+              points=${[
+                "Built responsive interfaces with React, Next.js, Tailwind CSS and TypeScript.",
+                "Implemented user authentication, dynamic routing and API integration.",
+                "Managed state with React Query, Redux and Zustand.",
+              ]}
+            />
+            <div className="stack">
+              ${STACK.map(
+                ([t, items]) =>
+                  html`<div key=${t}>
+                    <h3>${t}</h3>
+                    <ul className="tags">
+                      ${items.map((i) => html`<li key=${i}>${i}</li>`)}
+                    </ul>
+                  </div>`,
+              )}
+            </div>
+          </div>
+        </section>`;
 
-const Education = () => html`<section id="education"><div className="wrap">
-  <div className="head"><h2>Education</h2></div>
-  <div className="edu">
-    <div><h3>B.Sc CSIT</h3><p className="edu-sub">Bachelor’s in Computer Science and Information Technology · Tribhuvan University (T.U.)</p></div>
-    <p className="label">2019 – 2024</p>
-  </div>
-</div></section>`;
+      const Education = () =>
+        html`<section id="education">
+          <div className="wrap">
+            <div className="head"><h2>Education</h2></div>
+            <div className="edu">
+              <div>
+                <h3>B.Sc CSIT</h3>
+                <p className="edu-sub">
+                  Bachelor’s in Computer Science and Information Technology ·
+                  Tribhuvan University (T.U.)
+                </p>
+              </div>
+              <p className="label">2019 – 2024</p>
+            </div>
+          </div>
+        </section>`;
 
-const Contact = () => html`<section id="contact"><div className="wrap">
-  <div className="head"><h2>Contact</h2><p className="label avail">Open to new roles</p></div>
-  <p className="about">The fastest way to reach me is email.</p>
-  <a className="mail" href=${MAIL}>bhandaribipinn@gmail.com</a>
-  <div className="actions" style=${{ marginTop: 0 }}>
-    <${RollBtn} href=${MAIL} text="Email me" />
-    <${RollBtn} href="tel:+9779844610644" ghost=${true} text=${"Call +977\u00A09844610644"} />
-  </div>
-</div></section>`;
+      const Contact = () =>
+        html`<section id="contact">
+          <div className="wrap">
+            <div className="head">
+              <h2>Contact</h2>
+              <p className="label avail">Open to new roles</p>
+            </div>
+            <p className="about">The fastest way to reach me is email.</p>
+            <a className="mail" href=${MAIL}>bhandaribipinn@gmail.com</a>
+            <div className="actions" style=${{ marginTop: 0 }}>
+              <${RollBtn} href=${MAIL} text="Email me" />
+              <${RollBtn}
+                href="tel:+9779844610644"
+                ghost=${true}
+                text=${"Call +977\u00A09844610644"}
+              />
+            </div>
+          </div>
+        </section>`;
 
-/* ========== app ========== */
-const App = () => html`<${React.Fragment}>
-  <${Shader} /><${CursorDot} /><${Header} />
-  <main id="main" tabIndex="-1"><${Hero} /><${Work} /><${Experience} /><${Education} /><${Contact} /></main>
-  <footer><div className="wrap"><p>© 2026 Bipin Bhandari · Kathmandu, Nepal.</p></div></footer>
-<//>`;
+      /* ========== app ========== */
+      const App = () =>
+        html`<${React.Fragment}>
+          <${Shader} /><${CursorDot} /><${Header} />
+          <main id="main" tabindex="-1">
+            <${Hero} /><${Work} /><${Experience} /><${Education} /><${Contact} />
+          </main>
+          <footer>
+            <div className="wrap">
+              <p>© 2026 Bipin Bhandari · Kathmandu, Nepal.</p>
+            </div>
+          </footer>
+        <//>`;
 
-ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
-</script>
-</body>
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        html`<${App} />`,
+      );
+    </script>
+  </body>
 </html>
